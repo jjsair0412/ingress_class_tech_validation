@@ -1,0 +1,20 @@
+---
+# RKE2 does not ship a default StorageClass. This installs Rancher's
+# local-path-provisioner as the cluster default so Milvus/Ollama PVCs can bind.
+# Values below are a best-effort default — check them against the chart's actual
+# values.yaml (`helm show values local-path-provisioner --repo {{ local_path_provisioner_chart_repo }}`)
+# before relying on this outside a sandbox.
+- name: Install local-path-provisioner
+  kubernetes.core.helm:
+    name: local-path-provisioner
+    chart_ref: local-path-provisioner
+    chart_repo_url: "{{ local_path_provisioner_chart_repo }}"
+    chart_version: "{{ local_path_provisioner_chart_version }}"
+    release_namespace: local-path-storage
+    create_namespace: true
+    kubeconfig: "{{ rke2_config_dir }}/rke2.yaml"
+    state: "{{ storage_state | default('present') }}"
+    values:
+      storageClass:
+        defaultClass: true
+        name: "{{ default_storage_class }}"

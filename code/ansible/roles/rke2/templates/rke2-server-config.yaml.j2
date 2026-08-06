@@ -1,0 +1,7 @@
+write-kubeconfig-mode: "0644"
+node-label:
+  - "role=control-plane"
+  - "role=change"
+  - "role=test"
+  - "role=hello"
+cni: "{{ rke2_cni | default('canal') }}"

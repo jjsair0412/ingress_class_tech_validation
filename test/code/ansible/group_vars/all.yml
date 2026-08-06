@@ -1,0 +1,43 @@
+---
+# --- RKE2 / Rancher ---
+rke2_version: "v1.35.6+rke2r1"
+rke2_channel: "stable"
+rke2_config_dir: /etc/rancher/rke2
+rke2_cni: "cilium" # default : canal
+rancher_namespace: cattle-system
+rancher_hostname: "rancher.{{ ingress_lb_ip }}.sslip.io"
+rancher_bootstrap_password: "changeme-bootstrap"
+rancher_chart_repo: https://releases.rancher.com/server-charts/stable
+rancher_chart_version: "2.9.2"
+
+# --- Storage ---
+default_storage_class: local-path
+local_path_provisioner_chart_repo: https://charts.rancher.io
+local_path_provisioner_chart_version: "0.0.30"
+
+# --- Gateway ---
+gateways:
+  - name: traefik
+    enabled: false
+    chart_repo: https://helm.traefik.io/traefik
+    chart_name: traefik
+    chart_version: "20.3.0"
+    namespace: traefik
+  - name: envoy
+    enabled: false
+    chart_name: envoy
+    chart_repo: oci://docker.io/envoyproxy/gateway-helm
+    chart_version: "v1.8.3"
+    namespace: envoy-gateway-system
+  - name: kong
+    enabled: false
+    chart_repo: https://charts.konghq.com
+    chart_name: kong
+    chart_version: "2.13.0"
+    namespace: kong
+  - name: istio
+    enabled: false
+    chart_repo: https://istio-release.storage.googleapis.com/charts
+    chart_name: istio/istio
+    chart_version: "1.20.0"
+    namespace: istio-system

@@ -1,0 +1,6 @@
+---
+- name: Install default StorageClass
+  hosts: control_plane
+  become: true
+  roles:
+    - local-path-provisioner

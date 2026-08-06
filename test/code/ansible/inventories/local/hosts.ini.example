@@ -1,0 +1,16 @@
+# This file is a static reference for what that generated inventory looks like.
+[control_plane]
+control-plane ansible_host=203.0.113.11 private_ip=10.0.1.4
+
+[workers]
+gpu-worker ansible_host=203.0.113.12 private_ip=10.0.1.5
+
+[rke2_cluster:children]
+control_plane
+workers
+
+[all:vars]
+ansible_user=ansibleuser
+ansible_ssh_common_args='-o StrictHostKeyChecking=no'
+rke2_api_lb_ip=203.0.113.20
+ingress_lb_ip=203.0.113.21

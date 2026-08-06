@@ -1,0 +1,13 @@
+---
+# rke2_role is set per-play in playbooks/03_deploy_rke2_rancher.yml: server | agent | post
+- name: Bootstrap RKE2 server
+  ansible.builtin.include_tasks: server.yml
+  when: rke2_role == 'server'
+
+- name: Join RKE2 agent
+  ansible.builtin.include_tasks: agent.yml
+  when: rke2_role == 'agent'
+
+- name: Run post-install tasks (install helm etc.)
+  ansible.builtin.include_tasks: post.yml
+  when: rke2_role == 'post'

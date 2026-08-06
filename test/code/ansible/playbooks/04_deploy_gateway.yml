@@ -1,0 +1,7 @@
+---
+- name: Deploy Target Gateways
+  hosts: control_plane
+  become: true
+  roles:
+    - gateway
+    
