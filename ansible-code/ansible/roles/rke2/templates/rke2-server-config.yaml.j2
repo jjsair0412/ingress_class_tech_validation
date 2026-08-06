@@ -5,3 +5,7 @@ node-label:
   - "role=test"
   - "role=hello"
 cni: "{{ rke2_cni | default('canal') }}"
+
+ingress-controller:
+- ingress-nginx
+- traefik

@@ -9,7 +9,11 @@
     create_namespace: true
     kubeconfig: "{{ rke2_config_dir }}/rke2.yaml"
     state: "{{ gateway_state | default('present') }}"
+    values_files:
+      - "{{ role_path }}/files/values/{{ item.name }}.yaml"
   loop: "{{ gateways }}"
-  when: item.enabled | default(false)
+  when: 
+    - item.enabled | default(false)
+    - rke2_role == "server"
   loop_control:
     label: "{{ item.name }}"

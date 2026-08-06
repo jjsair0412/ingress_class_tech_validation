@@ -2,4 +2,7 @@ server: "https://{{ hostvars[groups['control_plane'][0]].private_ip }}:9345"
 token: "{{ hostvars[groups['control_plane'][0]].rke2_node_token }}"
 node-label:
   - "role={{ 'worker' if inventory_hostname in groups['workers'] else 'non-gpu-worker' }}"
-  - "role=hello-im-worker"
+
+ingress-controller:
+- ingress-nginx
+- traefik
