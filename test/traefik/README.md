@@ -38,10 +38,29 @@
 | 자동 변환 도구 (ingress2gateway) | | | |
 
 ## Phase 2. 아키텍처 비교
-- Control/Data plane 구조 (단일 바이너리): 단일 바이너리 구조로 control-Plane, Data-Plane 나누어져 있지 않음.
+- Control/Data plane 구조 (단일 바이너리): 
+  
+  단일 바이너리 구조로 control-Plane, Data-Plane 나누어져 있지 않음.
+
 - 리소스 사용량 (idle):
+
+  트래픽 인입 없을 경우 아래 처럼 Pod 당 CPU 1m, Memory 27Mi 사용으로 ingress Nginx 대비 Memory 사용률이 약 3/1 수준으로 더 가벼움.
+
+  ```
+  # traefik
+  [root@control-plane ansible-code]# kubectl top pods -A | grep traefik 
+  kube-system    rke2-traefik-5gcj7                                      1m           27Mi    
+
+  # nginx
+  [root@control-plane ansible-code]# kubectl top pods -A | grep nginx
+  kube-system    rke2-ingress-nginx-controller-9tdd5                        1m           74Mi  
+  ```
+
 - HA 구성: 
-- RKE2 연동 특이사항: RKE2 1.35 부터 traefik 내장됨. 공식문서 상 [마이그레이션 가이드](https://docs.rke2.io/reference/ingress_migration) 제공
+- RKE2 연동 특이사항: 
+
+  RKE2 1.35 부터 traefik 내장됨. 공식문서 상 [마이그레이션 가이드](https://docs.rke2.io/reference/ingress_migration) 제공
+  
 - Observability 통합:
 - 확장 생태계 (Middleware):
 - 운영 복잡도: 
