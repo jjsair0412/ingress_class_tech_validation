@@ -38,14 +38,14 @@
 | 자동 변환 도구 (ingress2gateway) | | | |
 
 ## Phase 2. 아키텍처 비교
-- Control/Data plane 구조 (단일 바이너리):
+- Control/Data plane 구조 (단일 바이너리): 단일 바이너리 구조로 control-Plane, Data-Plane 나누어져 있지 않음.
 - 리소스 사용량 (idle):
-- HA 구성:
-- RKE2 연동 특이사항:
+- HA 구성: 
+- RKE2 연동 특이사항: RKE2 1.35 부터 traefik 내장됨. 공식문서 상 [마이그레이션 가이드](https://docs.rke2.io/reference/ingress_migration) 제공
 - Observability 통합:
 - 확장 생태계 (Middleware):
-- 운영 복잡도:
-- 커뮤니티/라이선스 (OSS vs Enterprise 경계):
+- 운영 복잡도: 
+- 커뮤니티/라이선스 (OSS vs Enterprise 경계): OSS 제공, Rancher Prime 구독 시 SLA 제공.
 
 ## Phase 3. 테스트 시나리오 및 결과 요약
 상세 수치는 [results/traefik/](../results/traefik/) 참고.
