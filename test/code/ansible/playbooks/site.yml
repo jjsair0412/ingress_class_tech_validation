@@ -1,6 +1,0 @@
----
-# Full pipeline: node prep -> RKE2/Rancher -> storage -> Gateways
-- import_playbook: 01_setup_nodes.yml
-- import_playbook: 02_deploy_rke2.yml
-- import_playbook: 03_deploy_storage.yml
-- import_playbook: 04_deploy_gateway.yml

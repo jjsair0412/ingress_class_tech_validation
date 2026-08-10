@@ -1,8 +1,0 @@
-tls-san:
-  - "{{ rke2_api_lb_ip }}"
-  - "{{ ansible_host }}"
-  - "{{ private_ip }}"
-write-kubeconfig-mode: "0644"
-node-label:
-  - "role=control-plane"
-cni: "{{ rke2_cni | default('canal') }}"

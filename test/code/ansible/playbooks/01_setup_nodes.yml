@@ -1,6 +1,0 @@
----
-- name: Prepare all nodes
-  hosts: rke2_cluster
-  become: true
-  roles:
-    - common

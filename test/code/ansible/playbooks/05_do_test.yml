@@ -1,7 +1,0 @@
----
-- name: Doing Gateway Functionality Test
-  hosts: control_plane
-  become: true
-  roles:
-    - test
-    
