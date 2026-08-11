@@ -17,3 +17,10 @@
     - rke2_role == "server"
   loop_control:
     label: "{{ item.name }}"
+
+- name: Deploy RKE2 Traefik HelmChartConfig
+  ansible.builtin.copy:
+    src: "{{ role_path }}/helm-config/rke2-traefik.yml"
+    dest: "/var/lib/rancher/rke2/server/manifests/rke2-traefik.yaml"
+  when: 
+    - rke2_role == "server"
