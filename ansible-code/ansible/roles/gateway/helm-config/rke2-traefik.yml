@@ -6,9 +6,12 @@ metadata:
 spec:
     valuesContent: |-
         ports:
-            web:
-                port: 8001
-                hostPort: 8000
+          web:
+            port: 8001
+              hostPort: 8000
             websecure:
-                port: 8444
-                hostPort: 8443
+              port: 8444
+              hostPort: 8443
+        api:
+          dashboard: true
+          inseucre: false
