@@ -16,6 +16,7 @@ declare -A STAGE_FILE=(
   [3]="03_deploy_storage.yml"
   [4]="04_deploy_gateway.yml"
   [5]="05_do_test.yml"
+  [6]="06_force_restart_rke2.yml"
   [all]="전체 실행 (1 -> 2 -> 3 -> 4)"
 )
 declare -A STAGE_DESC=(
@@ -24,9 +25,10 @@ declare -A STAGE_DESC=(
   [3]="스토리지 클래스 설치 (local-path-provisioner)"
   [4]="Ingress Gateway 설치 (gateway)"
   [5]="테스트 실행 (test)"
-  [all]="전체 실행 (1 -> 2 -> 3 -> 4 -> 5)"
+  [6]="RKE2 강제 재시작 (rke2)"
+  [all]="전체 실행 (1 -> 2 -> 3 -> 4 -> 5) # force restart 제외"
 )
-STAGE_ORDER=(1 2 3 4 5)
+STAGE_ORDER=(1 2 3 4 5 6)
 
 usage() {
   cat <<EOF
@@ -37,7 +39,8 @@ Usage: $(basename "$0") <stage>
   3     ${STAGE_DESC[3]}
   4     ${STAGE_DESC[4]}
   5     ${STAGE_DESC[5]}
-  all   1 -> 2 -> 3 -> 4 -> 5 순서로 전체 실행
+  6     ${STAGE_DESC[6]}
+  all   1 -> 2 -> 3 -> 4 -> 5 순서로 전체 실행 # force restart 제외
 
 실패한 스테이지가 발생하면, 이번 실행에서 이미 적용된 스테이지를
 역순으로 자동 롤백합니다 (destroy.sh 위임).
@@ -93,7 +96,7 @@ run_sequence() {
 command -v ansible-playbook >/dev/null 2>&1 || { err "ansible-playbook을 찾을 수 없습니다."; exit 1; }
 
 case "$1" in
-  1|2|3|4|5)   run_sequence "$1" ;;
+  1|2|3|4|5|6)   run_sequence "$1" ;;
   all)       run_sequence "${STAGE_ORDER[@]}" ;;
   -h|--help) usage ;;
   *)         usage ;;

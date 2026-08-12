@@ -1,0 +1,47 @@
+---
+- name: Force restart RKE2
+  hosts: all
+  become: true
+  tasks:
+    - name: Restart RKE2 service
+      ansible.builtin.systemd:
+        name: rke2-server
+        state: restarted
+      when: 
+        - rke2_role == "server"
+    - name: Wait for RKE2 service to be active
+      ansible.builtin.systemd:
+        name: rke2-server
+        state: started
+        enabled: true
+      register: rke2_service_status
+      until: rke2_service_status.status.ActiveState == "active"
+      retries: 10
+      delay: 15
+      when: 
+        - rke2_role == "server"
+    - name: Restart RKE2 Agent service
+      ansible.builtin.systemd:
+        name: rke2-agent
+        state: restarted
+      when: 
+        - rke2_role == "agent"
+    - name: Wait for RKE2 Agent service to be active
+      ansible.builtin.systemd:
+        name: rke2-agent
+        state: started
+        enabled: true
+      register: rke2_agent_service_status
+      until: rke2_agent_service_status.status.ActiveState == "active"
+      retries: 10
+      delay: 15
+      when: 
+        - rke2_role == "agent"
+    - name: Wait for RKE2 to be ready
+      ansible.builtin.command: "kubectl get nodes"
+      register: kubectl_output
+      until: kubectl_output.rc == 0
+      retries: 10
+      delay: 15
+      when: 
+        - rke2_role == "server"

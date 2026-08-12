@@ -1,0 +1,33 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+    name: rke2-traefik
+    namespace: kube-system
+spec:
+    valuesContent: |-
+        ports:
+          web:
+            port: 8001
+            hostPort: 8000
+          websecure:
+            port: 8444
+            hostPort: 8443
+        api:
+          dashboard: true
+          insecure: true
+        ingressRoute:
+          dashboard:
+            enabled: true
+            domain: "traefik.local.com"
+            entryPoints: ["traefik"]
+        providers:
+          # Check info Version Gate below
+          kubernetesIngressNGINX:
+            enabled: true
+            ingressClass: "rke2-traefik-nginx-migration"
+          kubernetesIngress:
+            enabled: true
+            ingressClass: "rke2-traefik"
+        service:
+          spec:
+            type: NodePort

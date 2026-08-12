@@ -20,7 +20,7 @@
 
 - name: Deploy RKE2 Traefik HelmChartConfig
   ansible.builtin.copy:
-    src: "{{ role_path }}/helm-config/rke2-traefik.yml"
-    dest: "/var/lib/rancher/rke2/server/manifests/rke2-traefik.yaml"
+    src: "{{ role_path }}/helm-config/rke2-traefik-config.yml"
+    dest: "/var/lib/rancher/rke2/server/manifests/rke2-traefik-config.yaml"
   when: 
     - rke2_role == "server"
